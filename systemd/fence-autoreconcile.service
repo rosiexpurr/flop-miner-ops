@@ -1,0 +1,7 @@
+[Unit]
+Description=Release the signer fence once the worker has proven finalized_success
+
+[Service]
+Type=oneshot
+ExecStart=/opt/flop-miner/fence-autoreconcile.sh
+TimeoutStartSec=200
