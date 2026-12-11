@@ -1,0 +1,10 @@
+# Mount the patched worker bundle over the one in the image (read-only).
+# Add "-f docker-compose.patch-da.yml" to your usual `docker compose ... up -d worker`.
+# To roll back, run the same command without this file.
+services:
+  worker:
+    volumes:
+      - type: bind
+        source: /opt/flop-miner/patch-da/miner-worker.mjs
+        target: /repo/sdk/miner-worker/miner-worker.mjs
+        read_only: true

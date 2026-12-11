@@ -1,6 +1,6 @@
 # Why the gateway stops listing a healthy miner: slow info-proof during DA retries
 
-Status: measured on our miner (RTX A6000, Qwen3-8B, worker 0.1.603) on 10–11 Dec 2026. There is no upstream fix yet: `releases.json` still lists 0.1.603.
+Status: measured on our miner (RTX A6000, Qwen3-8B, worker 0.1.603) on 10–11 Dec 2026. There is no upstream fix yet: `releases.json` still lists 0.1.603. Our local stopgap: [da-patch.md](da-patch.md).
 
 ## Symptom
 The miner is registered, calibrated and serving sessions that arrive through the mailbox. Even so, `GET /v1/miners/probes?miner=<address>` on the gateway stays empty for hours, and the miner is absent from the `price_sources` in `/v1/models`. Same pattern as #2597.
@@ -26,4 +26,4 @@ Everything else checked out: the worker republishes its signed endpoint ad to th
 ## What helps today
 - Do not restart the worker. Recovery replays the same failed blob, so it hangs again right away.
 - Watch the hourly p50. When it falls back under 1 s, the DA retry has finished.
-- The upstream fix proposed in #3189 is to move the retry off the readiness path into a deduplicated background loop and to raise or expose the 120 s `da-validator` timeout. Another operator reported 0 hangs after applying that fix locally. We have not patched our worker, so we run stock 0.1.603.
+- The upstream fix proposed in #3189 is to move the retry off the readiness path into a deduplicated background loop and to raise or expose the 120 s `da-validator` timeout. Another operator reported 0 hangs after applying that fix locally. Since 19:49 UTC on 11 Dec we run that fix locally; see [da-patch.md](da-patch.md).
