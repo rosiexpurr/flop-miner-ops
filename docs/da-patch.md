@@ -1,6 +1,8 @@
 # Local patch: stop DA retries from blocking readiness (worker 0.1.603)
 
-Status: running on our miner since 11 Dec 2026 19:49 UTC. This is a stopgap until Flop ships a fix. Drop it as soon as a new official `miner-worker` is released, because the patch only matches 0.1.603.
+Status: **retired.** We ran it from 11 Dec 2026 19:49 UTC until we moved to the official worker 0.1.710 on 12 Dec, and we run 0.1.712 without it today. The patch only matches the 0.1.603 bundle, and the script refuses anything else. Kept for the record. On 0.1.712 we set `SESSION_DA_TIMEOUT_MS=300000` in a compose override instead (see [restart-pitfalls.md](restart-pitfalls.md)).
+
+Original status: a stopgap until Flop shipped a fix.
 
 ## Why
 In stock 0.1.603, `/session/info`, `/session/info-proof`, `/session/offer` and `/session/open` all await the DA publisher's `checkReady()`. When a publication fails, `checkReady()` re-runs `publishEphemeral()` inline, calling `da-validator` once per failed blob with a 120 s timeout. While that runs, the miner answers nothing, so probes and buyers time out. Full analysis: #3189. Our measurements: [da-stall-gateway.md](da-stall-gateway.md).
